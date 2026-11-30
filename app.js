@@ -150,6 +150,13 @@ function paintTimer() {
   document.querySelectorAll('#dashTimer, #workTimer').forEach((e) => {
     e.textContent = v;
   });
+
+  const pct = Math.min((seconds / 28800) * 100, 100).toFixed(1);
+  const mins = Math.floor(seconds / 60);
+  const fill = document.getElementById('dailyFill');
+  const txt = document.getElementById('dailyProgressText');
+  if (fill) fill.style.width = `${pct}%`;
+  if (txt) txt.textContent = `${mins} minutos registrados de 8 horas (${pct}%).`;
 }
 
 function toggleTimer() {
