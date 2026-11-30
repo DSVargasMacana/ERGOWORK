@@ -191,3 +191,13 @@ function addTask() {
   tbody.prepend(tr);
   document.getElementById('taskCount').textContent = Number(document.getElementById('taskCount').textContent) + 1;
 }
+
+function filterTasks() {
+  const q = document.getElementById('taskSearch').value.toLowerCase();
+  const status = document.getElementById('taskStatusFilter').value.toLowerCase();
+  document.querySelectorAll('#taskTable tbody tr').forEach((r) => {
+    const textMatch = r.innerText.toLowerCase().includes(q);
+    const statusMatch = !status || r.cells[4].innerText.toLowerCase().includes(status);
+    r.style.display = textMatch && statusMatch ? '' : 'none';
+  });
+}

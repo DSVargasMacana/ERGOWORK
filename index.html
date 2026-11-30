@@ -249,12 +249,12 @@
 
           <div class="card">
             <div class="filters">
-              <input id="taskSearch" placeholder="Buscar tarea..." oninput="filterTable('taskTable',this.value)">
-              <select>
-                <option>Todos los estados</option>
-                <option>En progreso</option>
-                <option>Pendiente</option>
-                <option>Completada</option>
+              <input id="taskSearch" placeholder="Buscar tarea..." oninput="filterTasks()">
+              <select id="taskStatusFilter" onchange="filterTasks()">
+                <option value="">Todos los estados</option>
+                <option value="En progreso">En progreso</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Completada">Completada</option>
               </select>
             </div>
             <div class="table-wrap">
