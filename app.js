@@ -227,9 +227,16 @@ function createAdminUser() {
 
   const tbody = document.querySelector('#userTable tbody');
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td>${name.replace(/[<>&"]/g, '')}</td><td>${email.replace(/[<>&"]/g, '')}</td><td>${role}</td><td>${area}</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td>`;
+  tr.innerHTML = `<td>${name.replace(/[<>&"]/g, '')}</td><td>${email.replace(/[<>&"]/g, '')}</td><td>${role}</td><td>${area}</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="toggleUserStatus(this)">Editar</button></td>`;
   tbody.appendChild(tr);
 
   document.getElementById('newUserName').value = '';
   document.getElementById('newUserEmail').value = '';
+}
+
+function toggleUserStatus(btn) {
+  const badge = btn.closest('tr').querySelector('.status');
+  const isActive = badge.textContent === 'Activo';
+  badge.textContent = isActive ? 'Inactivo' : 'Activo';
+  badge.classList.toggle('off', isActive);
 }
