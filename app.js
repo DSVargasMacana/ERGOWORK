@@ -213,3 +213,23 @@ function filterUsers() {
     r.style.display = textMatch && roleMatch && statusMatch ? '' : 'none';
   });
 }
+
+function createAdminUser() {
+  const name = document.getElementById('newUserName').value.trim();
+  const email = document.getElementById('newUserEmail').value.trim().toLowerCase();
+  const role = document.getElementById('newUserRole').value;
+  const area = document.getElementById('newUserArea').value;
+
+  if (!name || !email) {
+    alert('Completa nombre y correo electrónico.');
+    return;
+  }
+
+  const tbody = document.querySelector('#userTable tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${name.replace(/[<>&"]/g, '')}</td><td>${email.replace(/[<>&"]/g, '')}</td><td>${role}</td><td>${area}</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td>`;
+  tbody.appendChild(tr);
+
+  document.getElementById('newUserName').value = '';
+  document.getElementById('newUserEmail').value = '';
+}

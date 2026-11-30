@@ -435,12 +435,12 @@
             <div class="card">
               <h3 class="card-title">Crear usuario</h3>
               <div class="form-grid">
-                <div class="field"><label>Nombre completo</label><input placeholder="Nombre del usuario"></div>
-                <div class="field"><label>Correo electrónico</label><input type="email" placeholder="correo@ergowork.com"></div>
-                <div class="field"><label>Rol</label><select><option>Colaborador</option><option>Administrador</option></select></div>
-                <div class="field"><label>Área</label><select><option>Operaciones</option><option>Soporte</option><option>Administración</option></select></div>
+                <div class="field"><label>Nombre completo</label><input id="newUserName" placeholder="Nombre del usuario"></div>
+                <div class="field"><label>Correo electrónico</label><input id="newUserEmail" type="email" placeholder="correo@ergowork.com"></div>
+                <div class="field"><label>Rol</label><select id="newUserRole"><option>Colaborador</option><option>Administrador</option></select></div>
+                <div class="field"><label>Área</label><select id="newUserArea"><option>Operaciones</option><option>Soporte</option><option>Administración</option></select></div>
               </div>
-              <button class="btn primary" style="margin-top:13px" onclick="alert('Usuario de demostración preparado')">Guardar usuario</button>
+              <button class="btn primary" style="margin-top:13px" onclick="createAdminUser()">Guardar usuario</button>
             </div>
 
             <div class="card">
