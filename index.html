@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ergowork | Gestión de equipos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-mode">
+  <section class="login-screen" id="login">
+    <div class="login-intro">
+      <div class="login-brand"><span class="brand-mark">E</span> Ergowork</div>
+      <h1>Ingresa a tu espacio de trabajo</h1>
+      <p>Organiza tus jornadas, consulta tus tareas y mantén el seguimiento de tu equipo en un solo lugar.</p>
+      <div class="note" style="max-width:450px">Una experiencia sencilla para administrar tu tiempo y trabajar con propósito.</div>
+    </div>
+
+    <div class="login-card">
+      <h2>Iniciar sesión</h2>
+      <div class="sub">Ingresa tus datos para acceder al espacio de trabajo.</div>
+
+      <form onsubmit="enterWorkspace(event)">
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input id="loginEmail" type="email" placeholder="usuario@ergowork.com" required>
+        </div>
+
+        <div class="field">
+          <label>Contraseña</label>
+          <div class="pass-wrap">
+            <input id="loginPass" type="password" placeholder="Ingresa tu contraseña" required>
+            <button type="button" class="toggle-pass" onclick="togglePassword('loginPass', this)" title="Mostrar u ocultar contraseña">👁</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:11px">
+          <label><input type="checkbox"> Recordarme</label>
+          <a href="#" onclick="alert('Contacta al administrador para recuperar tu acceso');return false" style="color:var(--green)">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn primary" type="submit">Ingresar al espacio</button>
+      </form>
+
+      <div class="auth-switch">
+        ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+      </div>
+
+      <div class="login-tip">Usa tu correo @ergowork.com y contraseña asignada para ingresar.</div>
+    </div>
+  </section>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">E</span> Ergowork</div>
+      <div class="workspace">
+        <small>ESPACIO DE TRABAJO</small>
+        <strong>Equipo principal ▾</strong>
+      </div>
+
+      <div>
+        <p class="nav-label">GENERAL</p>
+        <nav>
+          <button class="nav-btn active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+          <button class="nav-btn" data-page="jornada"><span class="ico">◷</span>Mi jornada</button>
+          <button class="nav-btn" data-page="tareas"><span class="ico">☷</span>Mis tareas</button>
+        </nav>
+      </div>
+
+      <div>
+        <p class="nav-label">GESTIÓN</p>
+        <nav>
+          <button class="nav-btn" data-page="equipo"><span class="ico">♧</span>Equipo de operaciones</button>
+          <button class="nav-btn" data-page="reportes"><span class="ico">▥</span>Reportes</button>
+          <button class="nav-btn" data-page="usuarios"><span class="ico">♙</span>Administración · Usuarios</button>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="user-info">
+            <div class="avatar" id="sideAvatar">DV</div>
+            <div><b style="color:var(--ink)" id="sideUserName">David Vargas</b><br><small id="sideUserRole">Administrador</small></div>
+          </div>
+          <button class="logout-btn" onclick="backToLogin()" title="Cerrar sesión">Salir</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="mobile-menu" id="mobileMenu">☰</button>
+          <span class="crumb">Ergowork / <b id="crumb">Dashboard</b></span>
+        </div>
+        <div class="top-actions">
+          <span>● Sistema activo</span>
+          <span>◉</span>
+          <div class="avatar" id="topAvatar">DV</div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page active" id="dashboard">
+          <div class="page-head">
+            <div>
+              <h1>Dashboard del equipo</h1>
+              <div class="sub">Resumen general de actividad y productividad</div>
+            </div>
+            <button class="btn" onclick="alert('Resumen actualizado')">↻ Actualizar</button>
+          </div>
+
+          <div class="grid stats">
+            <div class="card">
+              <div class="stat-label">Usuarios activos</div>
+              <div class="stat-value">6</div>
+              <div class="stat-foot">Equipo completo</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Jornadas registradas hoy</div>
+              <div class="stat-value">6</div>
+              <div class="stat-foot">De 6 integrantes</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Tareas completadas</div>
+              <div class="stat-value">86%</div>
+              <div class="stat-foot">↑ 8% respecto a ayer</div>
+            </div>
+            <div class="card">
+              <div class="stat-label">Tiempo promedio</div>
+              <div class="stat-value">7h 35m</div>
+              <div class="stat-foot">Dentro del objetivo</div>
+            </div>
+          </div>
+
+          <div class="grid cols">
+            <div class="card">
+              <h3 class="card-title">Actividad de la jornada <small>HOY · 27 NOV</small></h3>
+              <div class="timer-box">
+                <div>
+                  <div class="timer-label">Tiempo registrado</div>
+                  <div class="timer" id="dashTimer">00:45:00</div>
+                  <div class="timer-label">Tu jornada está en curso</div>
+                </div>
+                <div class="timer-actions">
+                  <button class="btn primary" onclick="toggleTimer()" id="timerBtn">Ⅱ Pausar jornada</button>
+                  <button class="btn" onclick="finishTimer()">■ Finalizar</button>
+                </div>
+              </div>
+              <div class="note">✓ Tu registro se está guardando correctamente.</div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Estado de tareas</h3>
+              <div class="progress-row"><span>Completadas</span><b>86%</b></div>
+              <div class="track"><div class="fill" style="width:86%"></div></div>
+              <div class="progress-row"><span>En progreso</span><b>10%</b></div>
+              <div class="track"><div class="fill" style="width:10%;background:#d4b45b"></div></div>
+              <div class="progress-row"><span>Pendientes</span><b>4%</b></div>
+              <div class="track"><div class="fill" style="width:4%;background:#9db6c7"></div></div>
+              <div class="note info">Consulta el detalle en la sección de tareas.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Actividad reciente <small>Últimos registros</small></h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>COLABORADOR</th><th>INICIO</th><th>TIEMPO</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><div class="people"><span class="dot-avatar">CG</span> Cristian García</div></td><td>08:00 a. m.</td><td>06h 30m</td><td><span class="status">En jornada</span></td></tr>
+                  <tr><td><div class="people"><span class="dot-avatar">DV</span> David Vargas</div></td><td>08:05 a. m.</td><td>06h 25m</td><td><span class="status">En jornada</span></td></tr>
+                  <tr><td><div class="people"><span class="dot-avatar">TL</span> Tania López</div></td><td>08:15 a. m.</td><td>06h 15m</td><td><span class="status">En jornada</span></td></tr>
+                  <tr><td><div class="people"><span class="dot-avatar">SM</span> Samuel Marroquín</div></td><td>07:55 a. m.</td><td>06h 35m</td><td><span class="status off">Finalizada</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="jornada">
+          <div class="page-head">
+            <div>
+              <h1>Registro de jornada</h1>
+              <div class="sub">Controla tu tiempo de trabajo y tus pausas</div>
+            </div>
+            <span class="status">Jornada activa</span>
+          </div>
+
+          <div class="grid cols">
+            <div class="card">
+              <h3 class="card-title">Mi jornada de hoy</h3>
+              <div class="timer-box">
+                <div>
+                  <div class="timer-label">Tiempo transcurrido</div>
+                  <div class="timer" id="workTimer">00:45:00</div>
+                  <div class="timer-label">Inicio: 08:00 a. m.</div>
+                </div>
+                <div class="timer-actions">
+                  <button class="btn primary" onclick="toggleTimer()" id="timerBtn2">Ⅱ Pausar</button>
+                  <button class="btn" onclick="finishTimer()">Finalizar</button>
+                </div>
+              </div>
+              <div class="note">Recuerda finalizar tu jornada al terminar tus actividades.</div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Resumen del día</h3>
+              <div class="progress-row"><span>Meta diaria</span><b>8 horas</b></div>
+              <div class="track"><div class="fill" style="width:9.4%"></div></div>
+              <p class="sub">45 minutos registrados de 8 horas.</p>
+              <div class="note info">Tus registros quedan asociados a tu usuario.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Historial de jornadas</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>FECHA</th><th>HORA DE INICIO</th><th>HORA DE FIN</th><th>DURACIÓN</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>27 nov 2026</td><td>08:00</td><td>En curso</td><td>00:45</td><td><span class="status">Activa</span></td></tr>
+                  <tr><td>26 nov 2026</td><td>08:05</td><td>16:10</td><td>08h 05m</td><td><span class="status off">Finalizada</span></td></tr>
+                  <tr><td>25 nov 2026</td><td>07:58</td><td>16:02</td><td>08h 04m</td><td><span class="status off">Finalizada</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="tareas">
+          <div class="page-head">
+            <div>
+              <h1>Mis tareas</h1>
+              <div class="sub">Organiza y consulta tus actividades asignadas</div>
+            </div>
+            <button class="btn primary" onclick="addTask()">＋ Nueva tarea</button>
+          </div>
+
+          <div class="grid stats">
+            <div class="card"><div class="stat-label">Total de tareas</div><div class="stat-value" id="taskCount">12</div></div>
+            <div class="card"><div class="stat-label">Completadas</div><div class="stat-value">8</div></div>
+            <div class="card"><div class="stat-label">En progreso</div><div class="stat-value">3</div></div>
+            <div class="card"><div class="stat-label">Pendientes</div><div class="stat-value">1</div></div>
+          </div>
+
+          <div class="card">
+            <div class="filters">
+              <input id="taskSearch" placeholder="Buscar tarea..." oninput="filterTable('taskTable',this.value)">
+              <select>
+                <option>Todos los estados</option>
+                <option>En progreso</option>
+                <option>Pendiente</option>
+                <option>Completada</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table id="taskTable">
+                <thead>
+                  <tr><th>TAREA</th><th>PROYECTO</th><th>FECHA LÍMITE</th><th>PRIORIDAD</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Actualizar documentación</td><td>Operaciones</td><td>28 nov 2026</td><td>Alta</td><td><span class="status pending">En progreso</span></td></tr>
+                  <tr><td>Revisar solicitudes</td><td>Soporte</td><td>29 nov 2026</td><td>Media</td><td><span class="status">Completada</span></td></tr>
+                  <tr><td>Preparar informe semanal</td><td>Administración</td><td>30 nov 2026</td><td>Alta</td><td><span class="status pending">Pendiente</span></td></tr>
+                  <tr><td>Validar registros</td><td>Operaciones</td><td>02 dic 2026</td><td>Baja</td><td><span class="status">Completada</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="equipo">
+          <div class="page-head">
+            <div>
+              <h1>Equipo de operaciones</h1>
+              <div class="sub">Consulta integrantes, roles y actividad del equipo</div>
+            </div>
+            <button class="btn primary" onclick="alert('Formulario de invitación próximamente')">＋ Invitar integrante</button>
+          </div>
+
+          <div class="grid stats">
+            <div class="card"><div class="stat-label">Integrantes</div><div class="stat-value">6</div></div>
+            <div class="card"><div class="stat-label">Activos ahora</div><div class="stat-value">6</div></div>
+            <div class="card"><div class="stat-label">Equipos</div><div class="stat-value">3</div></div>
+            <div class="card"><div class="stat-label">Tareas asignadas</div><div class="stat-value">24</div></div>
+          </div>
+
+          <div class="grid team-grid">
+            <div class="card team-card">
+              <h3 class="card-title">Operaciones</h3>
+              <div class="stat-value">2</div>
+              <p>Coordinación y procesos operativos</p>
+              <div class="team-members"><span class="dot-avatar">CG</span><span class="dot-avatar">SM</span></div>
+            </div>
+            <div class="card team-card">
+              <h3 class="card-title">Soporte</h3>
+              <div class="stat-value">2</div>
+              <p>Atención y acompañamiento</p>
+              <div class="team-members"><span class="dot-avatar">TL</span><span class="dot-avatar">KM</span></div>
+            </div>
+            <div class="card team-card">
+              <h3 class="card-title">Administración</h3>
+              <div class="stat-value">2</div>
+              <p>Gestión administrativa</p>
+              <div class="team-members"><span class="dot-avatar">DV</span><span class="dot-avatar">JR</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:15px">
+            <h3 class="card-title">Integrantes del equipo</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>NOMBRE</th><th>CARGO</th><th>ÁREA</th><th>ESTADO</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cristian García</td><td>Coordinador</td><td>Operaciones</td><td><span class="status">Activo</span></td></tr>
+                  <tr><td>David Vargas</td><td>Administrador</td><td>Administración</td><td><span class="status">Activo</span></td></tr>
+                  <tr><td>Jesús Ruiz</td><td>Administrador</td><td>Administración</td><td><span class="status">Activo</span></td></tr>
+                  <tr><td>Tania López</td><td>Especialista</td><td>Soporte</td><td><span class="status">Activo</span></td></tr>
+                  <tr><td>Samuel Marroquín</td><td>Analista</td><td>Operaciones</td><td><span class="status">Activo</span></td></tr>
+                  <tr><td>Karol Méndez</td><td>Asistente</td><td>Soporte</td><td><span class="status">Activo</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="reportes">
+          <div class="page-head">
+            <div>
+              <h1>Reportes de bienestar y trabajo</h1>
+              <div class="sub">Indicadores generales de actividad y productividad</div>
+            </div>
+            <button class="btn" onclick="window.print()">↓ Exportar / Imprimir</button>
+          </div>
+
+          <div class="grid stats">
+            <div class="card"><div class="stat-label">Horas registradas</div><div class="stat-value">924 h</div><div class="stat-foot">Este mes</div></div>
+            <div class="card"><div class="stat-label">Promedio diario</div><div class="stat-value">7h 35m</div></div>
+            <div class="card"><div class="stat-label">Productividad</div><div class="stat-value">89%</div></div>
+            <div class="card"><div class="stat-label">Tareas completadas</div><div class="stat-value">142</div></div>
+          </div>
+
+          <div class="grid cols">
+            <div class="card">
+              <h3 class="card-title">Horas registradas por día</h3>
+              <div class="bar-chart">
+                <div class="bar-col"><div class="bar" style="height:55%"></div><small>Lun</small></div>
+                <div class="bar-col"><div class="bar alt" style="height:76%"></div><small>Mar</small></div>
+                <div class="bar-col"><div class="bar" style="height:67%"></div><small>Mié</small></div>
+                <div class="bar-col"><div class="bar alt" style="height:91%"></div><small>Jue</small></div>
+                <div class="bar-col"><div class="bar" style="height:82%"></div><small>Vie</small></div>
+                <div class="bar-col"><div class="bar alt" style="height:40%"></div><small>Sáb</small></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Distribución de tareas</h3>
+              <div class="progress-row"><span>Completadas</span><b>86%</b></div>
+              <div class="track"><div class="fill" style="width:86%"></div></div>
+              <div class="progress-row"><span>En progreso</span><b>10%</b></div>
+              <div class="track"><div class="fill" style="width:10%;background:#d4b45b"></div></div>
+              <div class="progress-row"><span>Pendientes</span><b>4%</b></div>
+              <div class="track"><div class="fill" style="width:4%;background:#9db6c7"></div></div>
+              <div class="note">Los indicadores se presentan como resumen del periodo.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Resumen por colaborador</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>COLABORADOR</th><th>HORAS</th><th>TAREAS</th><th>PRODUCTIVIDAD</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cristian García</td><td>158 h</td><td>24</td><td>92%</td></tr>
+                  <tr><td>David Vargas</td><td>156 h</td><td>25</td><td>94%</td></tr>
+                  <tr><td>Tania López</td><td>151 h</td><td>21</td><td>88%</td></tr>
+                  <tr><td>Samuel Marroquín</td><td>149 h</td><td>20</td><td>87%</td></tr>
+                  <tr><td>Karol Méndez</td><td>146 h</td><td>19</td><td>85%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="usuarios">
+          <div class="page-head">
+            <div>
+              <h1>Administración · Usuarios</h1>
+              <div class="sub">Administra los accesos y la información de los usuarios</div>
+            </div>
+            <button class="btn primary" onclick="alert('Formulario para crear usuario')">＋ Nuevo usuario</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Listado de usuarios</h3>
+            <div class="filters">
+              <input placeholder="Buscar usuario..." oninput="filterTable('userTable',this.value)">
+              <select>
+                <option>Todos los roles</option>
+                <option>Administrador</option>
+                <option>Colaborador</option>
+              </select>
+              <select>
+                <option>Todos los estados</option>
+                <option>Activo</option>
+                <option>Inactivo</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table id="userTable">
+                <thead>
+                  <tr><th>NOMBRE</th><th>CORREO</th><th>ROL</th><th>ÁREA</th><th>ESTADO</th><th>ACCIÓN</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Cristian García</td><td>cristian@ergowork.com</td><td>Colaborador</td><td>Operaciones</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                  <tr><td>David Vargas</td><td>deividvar@ergowork.com</td><td>Administrador</td><td>Administración</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                  <tr><td>Jesús Ruiz</td><td>jesus@ergowork.com</td><td>Administrador</td><td>Administración</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                  <tr><td>Tania López</td><td>tania@ergowork.com</td><td>Colaborador</td><td>Soporte</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                  <tr><td>Samuel Marroquín</td><td>samuel@ergowork.com</td><td>Colaborador</td><td>Operaciones</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                  <tr><td>Karol Méndez</td><td>karol@ergowork.com</td><td>Colaborador</td><td>Soporte</td><td><span class="status">Activo</span></td><td><button class="btn" onclick="alert('Editar usuario')">Editar</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid cols" style="margin-top:15px">
+            <div class="card">
+              <h3 class="card-title">Crear usuario</h3>
+              <div class="form-grid">
+                <div class="field"><label>Nombre completo</label><input placeholder="Nombre del usuario"></div>
+                <div class="field"><label>Correo electrónico</label><input type="email" placeholder="correo@ergowork.com"></div>
+                <div class="field"><label>Rol</label><select><option>Colaborador</option><option>Administrador</option></select></div>
+                <div class="field"><label>Área</label><select><option>Operaciones</option><option>Soporte</option><option>Administración</option></select></div>
+              </div>
+              <button class="btn primary" style="margin-top:13px" onclick="alert('Usuario de demostración preparado')">Guardar usuario</button>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title">Información de acceso</h3>
+              <p class="sub">Los administradores pueden gestionar usuarios, asignar roles y consultar el estado de las cuentas.</p>
+              <div class="note info">Verifica los datos antes de guardar un nuevo usuario.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
