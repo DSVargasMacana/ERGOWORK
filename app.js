@@ -201,3 +201,15 @@ function filterTasks() {
     r.style.display = textMatch && statusMatch ? '' : 'none';
   });
 }
+
+function filterUsers() {
+  const q = document.getElementById('userSearch').value.toLowerCase();
+  const role = document.getElementById('userRoleFilter').value.toLowerCase();
+  const status = document.getElementById('userStatusFilter').value.toLowerCase();
+  document.querySelectorAll('#userTable tbody tr').forEach((r) => {
+    const textMatch = r.innerText.toLowerCase().includes(q);
+    const roleMatch = !role || r.cells[2].innerText.toLowerCase() === role;
+    const statusMatch = !status || r.cells[4].innerText.toLowerCase() === status;
+    r.style.display = textMatch && roleMatch && statusMatch ? '' : 'none';
+  });
+}

@@ -402,16 +402,16 @@
           <div class="card">
             <h3 class="card-title">Listado de usuarios</h3>
             <div class="filters">
-              <input placeholder="Buscar usuario..." oninput="filterTable('userTable',this.value)">
-              <select>
-                <option>Todos los roles</option>
-                <option>Administrador</option>
-                <option>Colaborador</option>
+              <input id="userSearch" placeholder="Buscar usuario..." oninput="filterUsers()">
+              <select id="userRoleFilter" onchange="filterUsers()">
+                <option value="">Todos los roles</option>
+                <option value="Administrador">Administrador</option>
+                <option value="Colaborador">Colaborador</option>
               </select>
-              <select>
-                <option>Todos los estados</option>
-                <option>Activo</option>
-                <option>Inactivo</option>
+              <select id="userStatusFilter" onchange="filterUsers()">
+                <option value="">Todos los estados</option>
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
               </select>
             </div>
             <div class="table-wrap">
