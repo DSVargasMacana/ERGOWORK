@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ergowork | Crear cuenta</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-mode">
+  <section class="login-screen">
+    <div class="login-intro">
+      <div class="login-brand"><span class="brand-mark">E</span> Ergowork</div>
+      <h1>Crea tu cuenta en el equipo</h1>
+      <p>Regístrate para gestionar tus jornadas, dar seguimiento a tus tareas y colaborar con tu área de trabajo.</p>
+      <div class="note" style="max-width:450px">Configuración rápida para comenzar a registrar tu tiempo hoy mismo.</div>
+    </div>
+
+    <div class="login-card">
+      <h2>Crear cuenta</h2>
+      <div class="sub">Completa tus datos para registrarte en Ergowork.</div>
+
+      <form onsubmit="registerUser(event)">
+        <div class="field">
+          <label>Nombre completo</label>
+          <input id="regName" type="text" placeholder="Ej. Ana Torres" required>
+        </div>
+
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input id="regEmail" type="email" placeholder="nombre@ergowork.com" required>
+        </div>
+
+        <div class="field">
+          <label>Área de trabajo</label>
+          <select id="regArea">
+            <option value="Operaciones">Operaciones</option>
+            <option value="Soporte">Soporte</option>
+            <option value="Administración">Administración</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Contraseña</label>
+          <div class="pass-wrap">
+            <input id="regPass" type="password" placeholder="Crea una contraseña" minlength="4" required>
+            <button type="button" class="toggle-pass" onclick="togglePassword('regPass', this)" title="Mostrar u ocultar contraseña">👁</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Confirmar contraseña</label>
+          <div class="pass-wrap">
+            <input id="regPassConfirm" type="password" placeholder="Repite tu contraseña" minlength="4" required>
+            <button type="button" class="toggle-pass" onclick="togglePassword('regPassConfirm', this)" title="Mostrar u ocultar contraseña">👁</button>
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit">Registrarme e ingresar</button>
+      </form>
+
+      <div class="auth-switch">
+        ¿Ya tienes una cuenta? <a href="index.html">Inicia sesión aquí</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
