@@ -1,4 +1,3 @@
-@"
 # Ergowork - Gestión de equipos
 
 Aplicación web de demostración para gestión de jornadas, tareas, equipo y administración de usuarios.
@@ -11,4 +10,3 @@ Aplicación web de demostración para gestión de jornadas, tareas, equipo y adm
 - `tania@ergowork.com`
 - `samuel@ergowork.com`
 - `karol@ergowork.com`
-"@ | Out-File -FilePath README.md -Encoding utf8
